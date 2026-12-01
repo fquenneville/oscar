@@ -180,6 +180,7 @@
   .waitlist-input::placeholder { color: rgba(26,26,46,0.35); }
   .waitlist-input:focus-visible { outline: 2px solid var(--volt); outline-offset: 2px; }
   .waitlist-note { font-size: 12px; color: rgba(26,26,46,0.4); }
+  .waitlist-note a { color: inherit; text-decoration: underline; }
   .waitlist-error { font-size: 13px; color: var(--alert-red); min-height: 18px; }
   .waitlist-success { display: none; align-items: center; gap: 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 15px; color: var(--deal-green); }
   .waitlist-success.show { display: flex; }
@@ -695,10 +696,10 @@
       </div>
     </details>
     <details class="faq-item">
-      <summary><span data-lang="fr">Puis-je annuler mon forfait à tout moment&nbsp;?</span><span data-lang="en">Can I cancel my plan at any time?</span></summary>
+      <summary><span data-lang="fr">Mon Pass se renouvelle-t-il automatiquement&nbsp;?</span><span data-lang="en">Does my Pass renew automatically?</span></summary>
       <div class="faq-a">
-        <p data-lang="fr">Oui, vous pouvez annuler votre abonnement en tout temps depuis votre compte.</p>
-        <p data-lang="en">Yes, you can cancel your subscription at any time from your account.</p>
+        <p data-lang="fr">Non. Votre Pass prend fin à la fin de sa période de validité et aucun autre montant n'est prélevé, à moins que vous n'achetiez un nouveau Pass. Vous n'avez rien à annuler.</p>
+        <p data-lang="en">No. Your Pass ends at the end of its validity period and you are not charged again unless you buy a new Pass. There is nothing to cancel.</p>
       </div>
     </details>
     <details class="faq-item">
@@ -728,8 +729,8 @@
     <details class="faq-item">
       <summary><span data-lang="fr">Est-ce qu'Oscar partage mes données avec des tiers&nbsp;?</span><span data-lang="en">Does Oscar share my data with third parties?</span></summary>
       <div class="faq-a">
-        <p data-lang="fr">Nous ne vendons pas vos renseignements et ne les utilisons pas à des fins publicitaires. Pour faire fonctionner Oscar, certains fournisseurs les traitent pour nous (hébergement, intelligence artificielle, paiement), dont certains aux États-Unis.</p>
-        <p data-lang="en">We do not sell your information or use it for advertising. To run Oscar, some providers process it on our behalf (hosting, artificial intelligence, payment), including some in the United States.</p>
+        <p data-lang="fr">Nous ne vendons pas vos renseignements et ne les utilisons pas à des fins publicitaires. Pour faire fonctionner Oscar, certains fournisseurs les traitent pour nous (hébergement, intelligence artificielle, paiement), dont certains aux États-Unis. Tous les détails figurent dans notre <a href="politique-confidentialite.html">Politique de confidentialité</a>.</p>
+        <p data-lang="en">We do not sell your information or use it for advertising. To run Oscar, some providers process it on our behalf (hosting, artificial intelligence, payment), including some in the United States. Full details are in our <a href="privacy-policy.html">Privacy Policy</a>.</p>
       </div>
     </details>
     <details class="faq-item">
@@ -799,8 +800,8 @@
       </button>
     </div>
     <p class="waitlist-error" id="waitlist-error"></p>
-    <p class="waitlist-note" data-lang="fr">Aucun spam. Un seul courriel au lancement des évaluations de VR, de VTT et de bateaux.</p>
-    <p class="waitlist-note" data-lang="en">No spam. One email when RV, ATV and boat evaluations launch.</p>
+    <p class="waitlist-note" data-lang="fr">Aucun spam. Un seul courriel au lancement des évaluations de VR, de VTT et de bateaux. <a href="politique-confidentialite.html">Confidentialité</a></p>
+    <p class="waitlist-note" data-lang="en">No spam. One email when RV, ATV and boat evaluations launch. <a href="privacy-policy.html">Privacy</a></p>
   </form>
   <div class="waitlist-success" id="waitlist-success">
     <span>✓</span>
@@ -816,12 +817,14 @@
   </div>
   <div class="footer-links">
     <a href="#faq" data-lang="fr">FAQ</a>
-    <a href="#" data-lang="fr">Confidentialité</a>
-    <a href="#" data-lang="fr">Conditions d'utilisation</a>
+    <a href="politique-confidentialite.html" data-lang="fr">Confidentialité</a>
+    <a href="conditions-utilisation.html" data-lang="fr">Conditions d'utilisation</a>
+    <a href="avertissement-ia.html" data-lang="fr">Avertissement IA</a>
     <a href="mailto:info@askoscardeals.com" data-lang="fr">Contact</a>
     <a href="#faq" data-lang="en">FAQ</a>
-    <a href="#" data-lang="en">Privacy</a>
-    <a href="#" data-lang="en">Terms of use</a>
+    <a href="privacy-policy.html" data-lang="en">Privacy</a>
+    <a href="terms-of-use.html" data-lang="en">Terms of use</a>
+    <a href="ai-notice.html" data-lang="en">AI notice</a>
     <a href="mailto:info@askoscardeals.com" data-lang="en">Contact</a>
   </div>
   <div class="footer-note">© 2026 Oscar · Canada · FR / EN</div>
