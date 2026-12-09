@@ -196,11 +196,13 @@ details{border-bottom:1px solid var(--line);padding:22px 0}
 summary{cursor:pointer;list-style:none;font:700 19px/1.3 var(--head);display:flex;justify-content:space-between;gap:20px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font:400 28px/1 var(--display);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
+details[open]>summary::after{transform:rotate(45deg)}
 details p{margin-top:12px;color:#4a4a5c;max-width:760px}
 
-.faq-cat{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--deal-green);margin:40px 0 4px}
-.faq-cat:first-child{margin-top:20px}
+.faq-group{padding:0}
+.faq-group>summary.faq-cat{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--deal-green);padding:20px 0;align-items:center}
+.faq-group>summary.faq-cat::after{font-size:22px}
+.faq-group>details:last-child{border-bottom:0}
 details p a{color:var(--midnight)}
 /* final */
 .final{background:var(--midnight);color:var(--chalk);text-align:center;padding:120px 0}
@@ -621,152 +623,166 @@ footer{background:#13131f;color:rgba(245,245,240,.55);font-size:13px;padding:40p
     <h2 class="en">Straight answers.</h2>
     <h2 class="fr">Des réponses directes.</h2>
     <div class="faq-list">
-      <h3 class="faq-cat"><span class="fr">Général</span><span class="en">General</span></h3>
-      <details>
-        <summary><span class="fr">Qu'est-ce qu'Oscar&nbsp;?</span><span class="en">What is Oscar?</span></summary>
-        <p class="fr">Oscar est un assistant conversationnel qui rétablit l'équilibre entre vous et le vendeur. Envoyez-lui l'annonce d'un véhicule usagé, et il vous dit franchement ce que le véhicule vaut vraiment et quelles questions poser, sans que vous ayez à comparer des dizaines d'annonces ou à vous déplacer pour rien, en moins de 30 secondes.</p>
-        <p class="en">Oscar is a conversational assistant that levels the playing field between you and the seller. Send him the listing for a used vehicle and he'll tell you straight what the vehicle is really worth and what questions to ask, without you having to compare dozens of listings or drive out for nothing, in under 30 seconds.</p>
+      <details class="faq-group" open>
+        <summary class="faq-cat"><span class="fr">Général</span><span class="en">General</span></summary>
+        <details>
+          <summary><span class="fr">Qu'est-ce qu'Oscar&nbsp;?</span><span class="en">What is Oscar?</span></summary>
+          <p class="fr">Oscar est un assistant conversationnel qui rétablit l'équilibre entre vous et le vendeur. Envoyez-lui l'annonce d'un véhicule usagé, et il vous dit franchement ce que le véhicule vaut vraiment et quelles questions poser, sans que vous ayez à comparer des dizaines d'annonces ou à vous déplacer pour rien, en moins de 30 secondes.</p>
+          <p class="en">Oscar is a conversational assistant that levels the playing field between you and the seller. Send him the listing for a used vehicle and he'll tell you straight what the vehicle is really worth and what questions to ask, without you having to compare dozens of listings or drive out for nothing, in under 30 seconds.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Est-ce qu'Oscar remplace une inspection mécanique&nbsp;?</span><span class="en">Does Oscar replace a mechanical inspection?</span></summary>
+          <p class="fr">Non. Oscar analyse le prix et les informations de l'annonce, pas l'état réel du véhicule. On recommande toujours de faire inspecter le véhicule par un mécanicien avant l'achat.</p>
+          <p class="en">No. Oscar analyzes the price and the information in the listing, not the vehicle's actual condition. We always recommend having a mechanic inspect the vehicle before you buy.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Dans quelles régions Oscar est-il disponible&nbsp;?</span><span class="en">Which regions is Oscar available in?</span></summary>
+          <p class="fr">Oscar couvre le marché canadien. La couverture peut varier selon les régions&nbsp;: Oscar vous indique si les données disponibles pour votre recherche sont limitées.</p>
+          <p class="en">Oscar covers the Canadian market. Coverage may vary by region: Oscar tells you when the data available for your search is limited.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Est-ce qu'Oscar couvre d'autres types de véhicules que les voitures&nbsp;?</span><span class="en">Does Oscar cover vehicles other than cars?</span></summary>
+          <p class="fr">Pas encore, mais c'est en route&nbsp;! Oscar pourra bientôt vous aider à évaluer un VR, un VTT ou même un bateau. Vous pouvez vous inscrire à la liste d'attente sur la page d'accueil pour être avisé dès que c'est disponible.</p>
+          <p class="en">Not yet, but it's on the way! Oscar will soon be able to help you evaluate an RV, an ATV, or even a boat. You can join the waitlist on the home page to be notified as soon as it's available.</p>
+        </details>
       </details>
-      <details>
-        <summary><span class="fr">Est-ce qu'Oscar remplace une inspection mécanique&nbsp;?</span><span class="en">Does Oscar replace a mechanical inspection?</span></summary>
-        <p class="fr">Non. Oscar analyse le prix et les informations de l'annonce, pas l'état réel du véhicule. On recommande toujours de faire inspecter le véhicule par un mécanicien avant l'achat.</p>
-        <p class="en">No. Oscar analyzes the price and the information in the listing, not the vehicle's actual condition. We always recommend having a mechanic inspect the vehicle before you buy.</p>
+      <details class="faq-group">
+        <summary class="faq-cat"><span class="fr">Comment ça marche</span><span class="en">How it works</span></summary>
+        <details>
+          <summary><span class="fr">Comment je soumets une annonce à Oscar&nbsp;?</span><span class="en">How do I submit a listing to Oscar?</span></summary>
+          <p class="fr">Collez le texte de l'annonce, envoyez une capture d'écran, ou décrivez simplement le véhicule. Oscar lit les annonces d'AutoTrader, Kijiji, Facebook Marketplace, et plus encore.</p>
+          <p class="en">Paste the listing text, send a screenshot, or simply describe the vehicle. Oscar reads listings from AutoTrader, Kijiji, Facebook Marketplace, and more.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Sur quoi Oscar se base pour comparer le prix&nbsp;?</span><span class="en">What does Oscar use to compare the price?</span></summary>
+          <p class="fr">Oscar vérifie le prix demandé par rapport aux annonces comparables partout au Canada (même année, version, kilométrage et région). Ces comparaisons s'appuient sur des annonces publiquement accessibles.</p>
+          <p class="en">Oscar checks the asking price against comparable listings across Canada (same year, trim, mileage, and region). These comparisons draw on publicly available listings.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Combien de temps ça prend&nbsp;?</span><span class="en">How long does it take?</span></summary>
+          <p class="fr">Moins de 30 secondes pour un verdict complet, la plupart du temps.</p>
+          <p class="en">Under 30 seconds for a full verdict, most of the time.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Est-ce qu'Oscar fonctionne sur mobile&nbsp;?</span><span class="en">Does Oscar work on mobile?</span></summary>
+          <p class="fr">Oui. Oscar est accessible depuis n'importe quel navigateur, sur ordinateur comme sur mobile. Aucune application à télécharger.</p>
+          <p class="en">Yes. Oscar is accessible from any browser, on desktop or mobile. No app to download.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Est-ce qu'Oscar est affilié à AutoTrader, Kijiji ou Facebook Marketplace&nbsp;?</span><span class="en">Is Oscar affiliated with AutoTrader, Kijiji, or Facebook Marketplace?</span></summary>
+          <p class="fr">Non. Ce sont des marques de commerce de leurs propriétaires respectifs. Oscar n'est affilié à aucune d'elles et analyse uniquement des annonces publiquement accessibles.</p>
+          <p class="en">No. These are trademarks of their respective owners. Oscar is not affiliated with any of them and only analyzes publicly available listings.</p>
+        </details>
       </details>
-      <details>
-        <summary><span class="fr">Dans quelles régions Oscar est-il disponible&nbsp;?</span><span class="en">Which regions is Oscar available in?</span></summary>
-        <p class="fr">Oscar couvre le marché canadien. La couverture peut varier selon les régions&nbsp;: Oscar vous indique si les données disponibles pour votre recherche sont limitées.</p>
-        <p class="en">Oscar covers the Canadian market. Coverage may vary by region: Oscar tells you when the data available for your search is limited.</p>
+      <details class="faq-group">
+        <summary class="faq-cat"><span class="fr">Les verdicts</span><span class="en">The verdicts</span></summary>
+        <details>
+          <summary><span class="fr">Que veulent dire les verdicts d'Oscar&nbsp;?</span><span class="en">What do Oscar's verdicts mean?</span></summary>
+          <p class="fr"><strong>Aubaine</strong>&nbsp;: prix sous le marché. Une occasion réelle&nbsp;; il faut agir avant que quelqu'un d'autre le fasse.<br><strong>Correct</strong>&nbsp;: dans la norme du marché. Pas un vol, pas une aubaine&nbsp;; vaut le déplacement si la condition est bonne.<br><strong>Bof</strong>&nbsp;: un peu au-dessus du marché. Il y a de la place pour négocier, et Oscar vous dit exactement combien.<br><strong>Trop cher</strong>&nbsp;: le vendeur demande trop. Passez votre tour ou faites une offre agressive&nbsp;; Oscar explique pourquoi.</p>
+          <p class="en"><strong>Great deal</strong>: price below market. A real opportunity; act before someone else does.<br><strong>Fair</strong>: within market range. Not a steal, not a ripoff; worth a look if the condition checks out.<br><strong>Meh</strong>: a bit above market. There's room to negotiate, and Oscar tells you exactly how much.<br><strong>Overpriced</strong>: the seller is asking too much. Walk away or go in hard; Oscar explains why.</p>
+        </details>
+        <details>
+          <summary><span class="fr">D'où vient le verdict d'Oscar&nbsp;?</span><span class="en">Where does Oscar's verdict come from?</span></summary>
+          <p class="fr">Le verdict croise les annonces comparables publiquement accessibles ainsi que les données officielles d'évaluation de Canadian Black Book, une référence reconnue dans l'industrie automobile canadienne.</p>
+          <p class="en">The verdict cross-checks publicly available comparable listings with official valuation data from Canadian Black Book, a recognized benchmark in the Canadian automotive industry.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Est-ce que le verdict est garanti à 100&nbsp;%&nbsp;?</span><span class="en">Is the verdict 100% guaranteed?</span></summary>
+          <p class="fr">Non. Le verdict d'Oscar est une aide à la décision basée sur des données de marché&nbsp;; il ne remplace pas votre propre jugement ni une négociation en personne. Les conditions du marché peuvent changer rapidement.</p>
+          <p class="en">No. Oscar's verdict is a decision aid based on market data; it doesn't replace your own judgment or an in-person negotiation. Market conditions can change quickly.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Qu'est-ce que les drapeaux rouges détectés par Oscar&nbsp;?</span><span class="en">What are the red flags Oscar detects?</span></summary>
+          <p class="fr">Oscar signale certains éléments à vérifier avant l'achat, par exemple l'absence de rapport d'historique, un kilométrage qui semble incohérent avec l'année du véhicule, ou tout autre détail qui mérite une question de plus au vendeur.</p>
+          <p class="en">Oscar flags things to check before you buy, for example a missing history report, mileage that seems inconsistent with the vehicle's year, or any other detail worth one more question to the seller.</p>
+        </details>
       </details>
-      <details>
-        <summary><span class="fr">Est-ce qu'Oscar couvre d'autres types de véhicules que les voitures&nbsp;?</span><span class="en">Does Oscar cover vehicles other than cars?</span></summary>
-        <p class="fr">Pas encore, mais c'est en route&nbsp;! Oscar pourra bientôt vous aider à évaluer un VR, un VTT ou même un bateau. Vous pouvez vous inscrire à la liste d'attente sur la page d'accueil pour être avisé dès que c'est disponible.</p>
-        <p class="en">Not yet, but it's on the way! Oscar will soon be able to help you evaluate an RV, an ATV, or even a boat. You can join the waitlist on the home page to be notified as soon as it's available.</p>
+      <details class="faq-group">
+        <summary class="faq-cat"><span class="fr">Tarifs et forfaits</span><span class="en">Pricing and plans</span></summary>
+        <details>
+          <summary><span class="fr">Puis-je essayer Oscar gratuitement&nbsp;?</span><span class="en">Can I try Oscar for free?</span></summary>
+          <p class="fr">Oui, avec la démo&nbsp;: un rapport Oscar complet sur une annonce fictive, sans inscription ni carte de crédit. Pour évaluer vos propres annonces, choisissez un forfait.</p>
+          <p class="en">Yes, with the demo: a complete Oscar report on a fictitious listing, with no sign-up and no credit card. To evaluate your own listings, choose a pack.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Quelle est la différence entre les forfaits&nbsp;?</span><span class="en">What's the difference between the plans?</span></summary>
+          <p class="fr"><strong>Démo (0&nbsp;$)</strong>&nbsp;: un rapport complet en exemple, sans inscription.<br><strong>Forfait Standard (29&nbsp;$, valide 90 jours)</strong>&nbsp;: 20 évaluations*, évaluations Canadian Black Book, verdict chiffré, détection des drapeaux rouges, questions au vendeur, guide de négociation personnalisé et analyse de fiabilité.<br><strong>Forfait Intensif (59&nbsp;$, valide 90 jours)</strong>&nbsp;: tout le contenu du Standard, avec 50 évaluations*.</p>
+          <p class="en"><strong>Demo ($0)</strong>: a complete sample report, no sign-up.<br><strong>Standard Pack ($29, valid 90 days)</strong>: 20 evaluations*, Canadian Black Book valuations, price verdict with the numbers, red flag detection, seller questions, personalized negotiation guide and reliability analysis.<br><strong>Power Pack ($59, valid 90 days)</strong>: everything in Standard, with 50 evaluations*.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Comment le nombre d'évaluations est-il calculé&nbsp;?</span><span class="en">How is the number of evaluations calculated?</span></summary>
+          <p class="fr">C'est une estimation basée sur une utilisation moyenne. Chaque analyse a un coût réel en IA, qui varie selon la longueur de l'annonce, le nombre de comparables consultés et vos questions de suivi&nbsp;; le nombre réel peut donc varier. Une évaluation comprend une annonce et jusqu'à 5 questions de suivi. Les comptes présentant un usage abusif peuvent être suspendus.</p>
+          <p class="en">It's an estimate based on average use. Every analysis has a real AI cost that varies with listing length, the number of comparables reviewed and your follow-up questions, so the actual number may vary. One evaluation covers one listing and up to 5 follow-up questions. Accounts showing abusive usage may be suspended.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Mon forfait se renouvelle-t-il automatiquement&nbsp;?</span><span class="en">Does my pack renew automatically?</span></summary>
+          <p class="fr">Non. Votre forfait prend fin à la fin de sa période de validité et aucun autre montant n'est prélevé, à moins que vous n'achetiez un nouveau forfait. Vous n'avez rien à annuler.</p>
+          <p class="en">No. Your pack ends at the end of its validity period and you are not charged again unless you buy a new pack. There is nothing to cancel.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Que se passe-t-il si mon solde est épuisé avant les 90 jours&nbsp;?</span><span class="en">What if I use up my evaluations before the 90 days?</span></summary>
+          <p class="fr">Vous pouvez racheter un forfait en tout temps.</p>
+          <p class="en">You can buy another pack at any time.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Les prix peuvent-ils changer&nbsp;?</span><span class="en">Can prices change?</span></summary>
+          <p class="fr">Oui, nos prix peuvent évoluer. Un forfait déjà acheté garde toutefois ses conditions jusqu'à la fin de sa période de validité.</p>
+          <p class="en">Yes, our prices may change. A pack you have already bought keeps its terms until the end of its validity period.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Pourquoi payer pour Oscar plutôt que de magasiner moi-même&nbsp;?</span><span class="en">Why pay for Oscar instead of shopping around myself?</span></summary>
+          <p class="fr">Comparer des dizaines d'annonces, contacter des vendeurs et se déplacer pour visiter des véhicules qui s'avèrent surévalués prend des heures, voire des jours. Oscar fait ce travail de recherche en quelques secondes, avec des sources fiables (données de marché et Canadian Black Book) plutôt que votre seule intuition. Le but&nbsp;: éviter une mauvaise décision d'achat, ce qui, sur un véhicule à plusieurs milliers de dollars, vaut largement le prix d'un forfait.</p>
+          <p class="en">Comparing dozens of listings, contacting sellers, and driving out to see vehicles that turn out to be overpriced takes hours, even days. Oscar does that research in seconds, using reliable sources (market data and Canadian Black Book) rather than your gut feeling alone. The goal: avoid a bad purchase decision, which on a vehicle worth several thousand dollars is well worth the price of a pack.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Les sites d'annonces affichent déjà une cote de prix. Pourquoi payer pour Oscar&nbsp;?</span><span class="en">Listing sites already show a price rating. Why pay for Oscar?</span></summary>
+          <p class="fr">Ces cotes ne couvrent que les annonces du site, et elles s'arrêtent au prix. Oscar évalue aussi les annonces de particuliers sur Facebook Marketplace et Kijiji, signale ce qui cloche, vous donne des questions à poser au vendeur et vous dit comment négocier.</p>
+          <p class="en">Those ratings only cover each site's own listings, and they stop at the price. Oscar also evaluates private listings on Facebook Marketplace and Kijiji, flags what looks off, gives you questions for the seller and tells you how to negotiate.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Pourquoi ne pas simplement demander à un robot conversationnel&nbsp;?</span><span class="en">Why not just ask a general AI chatbot?</span></summary>
+          <p class="fr">Un robot conversationnel généraliste vous donne une opinion générale. Oscar compare l'annonce à des véhicules canadiens similaires et aux valeurs Canadian Black Book, et suit toujours la même méthode pour que vous puissiez comparer une annonce à une autre.</p>
+          <p class="en">A general chatbot gives you a general opinion. Oscar compares the listing with similar Canadian vehicles and Canadian Black Book valuations, and always follows the same method so you can compare one listing with another.</p>
+        </details>
       </details>
-      <h3 class="faq-cat"><span class="fr">Comment ça marche</span><span class="en">How it works</span></h3>
-      <details>
-        <summary><span class="fr">Comment je soumets une annonce à Oscar&nbsp;?</span><span class="en">How do I submit a listing to Oscar?</span></summary>
-        <p class="fr">Collez le texte de l'annonce, envoyez une capture d'écran, ou décrivez simplement le véhicule. Oscar lit les annonces d'AutoTrader, Kijiji, Facebook Marketplace, et plus encore.</p>
-        <p class="en">Paste the listing text, send a screenshot, or simply describe the vehicle. Oscar reads listings from AutoTrader, Kijiji, Facebook Marketplace, and more.</p>
+      <details class="faq-group">
+        <summary class="faq-cat"><span class="fr">Le guide de négociation</span><span class="en">The negotiation guide</span></summary>
+        <details>
+          <summary><span class="fr">Oscar peut-il m'aider à négocier&nbsp;?</span><span class="en">Can Oscar help me negotiate?</span></summary>
+          <p class="fr">Oui, avec le Forfait Standard ou le Forfait Intensif. Quand le prix mérite d'être négocié, Oscar génère un guide de négociation personnalisé avec des arguments et des chiffres à l'appui.</p>
+          <p class="en">Yes, with the Standard Pack or the Power Pack. When the price is worth negotiating, Oscar generates a personalized negotiation guide with arguments and figures to back them up.</p>
+        </details>
       </details>
-      <details>
-        <summary><span class="fr">Sur quoi Oscar se base pour comparer le prix&nbsp;?</span><span class="en">What does Oscar use to compare the price?</span></summary>
-        <p class="fr">Oscar vérifie le prix demandé par rapport aux annonces comparables partout au Canada (même année, version, kilométrage et région). Ces comparaisons s'appuient sur des annonces publiquement accessibles.</p>
-        <p class="en">Oscar checks the asking price against comparable listings across Canada (same year, trim, mileage, and region). These comparisons draw on publicly available listings.</p>
+      <details class="faq-group">
+        <summary class="faq-cat"><span class="fr">Données et confidentialité</span><span class="en">Data and privacy</span></summary>
+        <details>
+          <summary><span class="fr">Est-ce qu'Oscar partage mes données avec des tiers&nbsp;?</span><span class="en">Does Oscar share my data with third parties?</span></summary>
+          <p class="fr">Nous ne vendons pas vos renseignements et ne les utilisons pas à des fins publicitaires. Pour faire fonctionner Oscar, certains fournisseurs les traitent pour nous (hébergement, intelligence artificielle, paiement), dont certains aux États-Unis. Tous les détails figurent dans notre <a class="fr" href="https://askoscardeals.com/politique-confidentialite">Politique de confidentialité</a>.</p>
+          <p class="en">We do not sell your information or use it for advertising. To run Oscar, some providers process it on our behalf (hosting, artificial intelligence, payment), including some in the United States. Full details are in our <a class="en" href="https://askoscardeals.com/privacy-policy">Privacy Policy</a>.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Dois-je créer un compte pour utiliser Oscar&nbsp;?</span><span class="en">Do I need to create an account to use Oscar?</span></summary>
+          <p class="fr">La démo ne demande aucune inscription. Pour utiliser un forfait, une inscription par courriel est requise.</p>
+          <p class="en">The demo requires no sign-up. To use a pack, email registration is required.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Comment puis-je poser une question qui n'est pas couverte ici&nbsp;?</span><span class="en">How can I ask a question that isn't covered here?</span></summary>
+          <p class="fr">Écrivez-nous à info@askoscardeals.com.</p>
+          <p class="en">Write to us at info@askoscardeals.com.</p>
+        </details>
       </details>
-      <details>
-        <summary><span class="fr">Combien de temps ça prend&nbsp;?</span><span class="en">How long does it take?</span></summary>
-        <p class="fr">Moins de 30 secondes pour un verdict complet, la plupart du temps.</p>
-        <p class="en">Under 30 seconds for a full verdict, most of the time.</p>
-      </details>
-      <details>
-        <summary><span class="fr">Est-ce qu'Oscar fonctionne sur mobile&nbsp;?</span><span class="en">Does Oscar work on mobile?</span></summary>
-        <p class="fr">Oui. Oscar est accessible depuis n'importe quel navigateur, sur ordinateur comme sur mobile. Aucune application à télécharger.</p>
-        <p class="en">Yes. Oscar is accessible from any browser, on desktop or mobile. No app to download.</p>
-      </details>
-      <details>
-        <summary><span class="fr">Est-ce qu'Oscar est affilié à AutoTrader, Kijiji ou Facebook Marketplace&nbsp;?</span><span class="en">Is Oscar affiliated with AutoTrader, Kijiji, or Facebook Marketplace?</span></summary>
-        <p class="fr">Non. Ce sont des marques de commerce de leurs propriétaires respectifs. Oscar n'est affilié à aucune d'elles et analyse uniquement des annonces publiquement accessibles.</p>
-        <p class="en">No. These are trademarks of their respective owners. Oscar is not affiliated with any of them and only analyzes publicly available listings.</p>
-      </details>
-      <h3 class="faq-cat"><span class="fr">Les verdicts</span><span class="en">The verdicts</span></h3>
-      <details>
-        <summary><span class="fr">Que veulent dire les verdicts d'Oscar&nbsp;?</span><span class="en">What do Oscar's verdicts mean?</span></summary>
-        <p class="fr"><strong>Aubaine</strong>&nbsp;: prix sous le marché. Une occasion réelle&nbsp;; il faut agir avant que quelqu'un d'autre le fasse.<br><strong>Correct</strong>&nbsp;: dans la norme du marché. Pas un vol, pas une aubaine&nbsp;; vaut le déplacement si la condition est bonne.<br><strong>Bof</strong>&nbsp;: un peu au-dessus du marché. Il y a de la place pour négocier, et Oscar vous dit exactement combien.<br><strong>Trop cher</strong>&nbsp;: le vendeur demande trop. Passez votre tour ou faites une offre agressive&nbsp;; Oscar explique pourquoi.</p>
-        <p class="en"><strong>Great deal</strong>: price below market. A real opportunity; act before someone else does.<br><strong>Fair</strong>: within market range. Not a steal, not a ripoff; worth a look if the condition checks out.<br><strong>Meh</strong>: a bit above market. There's room to negotiate, and Oscar tells you exactly how much.<br><strong>Overpriced</strong>: the seller is asking too much. Walk away or go in hard; Oscar explains why.</p>
-      </details>
-      <details>
-        <summary><span class="fr">D'où vient le verdict d'Oscar&nbsp;?</span><span class="en">Where does Oscar's verdict come from?</span></summary>
-        <p class="fr">Le verdict croise les annonces comparables publiquement accessibles ainsi que les données officielles d'évaluation de Canadian Black Book, une référence reconnue dans l'industrie automobile canadienne.</p>
-        <p class="en">The verdict cross-checks publicly available comparable listings with official valuation data from Canadian Black Book, a recognized benchmark in the Canadian automotive industry.</p>
-      </details>
-      <details>
-        <summary><span class="fr">Est-ce que le verdict est garanti à 100&nbsp;%&nbsp;?</span><span class="en">Is the verdict 100% guaranteed?</span></summary>
-        <p class="fr">Non. Le verdict d'Oscar est une aide à la décision basée sur des données de marché&nbsp;; il ne remplace pas votre propre jugement ni une négociation en personne. Les conditions du marché peuvent changer rapidement.</p>
-        <p class="en">No. Oscar's verdict is a decision aid based on market data; it doesn't replace your own judgment or an in-person negotiation. Market conditions can change quickly.</p>
-      </details>
-      <details>
-        <summary><span class="fr">Qu'est-ce que les drapeaux rouges détectés par Oscar&nbsp;?</span><span class="en">What are the red flags Oscar detects?</span></summary>
-        <p class="fr">Oscar signale certains éléments à vérifier avant l'achat, par exemple l'absence de rapport d'historique, un kilométrage qui semble incohérent avec l'année du véhicule, ou tout autre détail qui mérite une question de plus au vendeur.</p>
-        <p class="en">Oscar flags things to check before you buy, for example a missing history report, mileage that seems inconsistent with the vehicle's year, or any other detail worth one more question to the seller.</p>
-      </details>
-      <h3 class="faq-cat"><span class="fr">Tarifs et forfaits</span><span class="en">Pricing and plans</span></h3>
-      <details>
-        <summary><span class="fr">Puis-je essayer Oscar gratuitement&nbsp;?</span><span class="en">Can I try Oscar for free?</span></summary>
-        <p class="fr">Oui, avec la démo&nbsp;: un rapport Oscar complet sur une annonce fictive, sans inscription ni carte de crédit. Pour évaluer vos propres annonces, choisissez un forfait.</p>
-        <p class="en">Yes, with the demo: a complete Oscar report on a fictitious listing, with no sign-up and no credit card. To evaluate your own listings, choose a pack.</p>
-      </details>
-      <details>
-        <summary><span class="fr">Quelle est la différence entre les forfaits&nbsp;?</span><span class="en">What's the difference between the plans?</span></summary>
-        <p class="fr"><strong>Démo (0&nbsp;$)</strong>&nbsp;: un rapport complet en exemple, sans inscription.<br><strong>Forfait Standard (29&nbsp;$, valide 90 jours)</strong>&nbsp;: 20 évaluations*, évaluations Canadian Black Book, verdict chiffré, détection des drapeaux rouges, questions au vendeur, guide de négociation personnalisé et analyse de fiabilité.<br><strong>Forfait Intensif (59&nbsp;$, valide 90 jours)</strong>&nbsp;: tout le contenu du Standard, avec 50 évaluations*.</p>
-        <p class="en"><strong>Demo ($0)</strong>: a complete sample report, no sign-up.<br><strong>Standard Pack ($29, valid 90 days)</strong>: 20 evaluations*, Canadian Black Book valuations, price verdict with the numbers, red flag detection, seller questions, personalized negotiation guide and reliability analysis.<br><strong>Power Pack ($59, valid 90 days)</strong>: everything in Standard, with 50 evaluations*.</p>
-      </details>
-      <details>
-        <summary><span class="fr">Comment le nombre d'évaluations est-il calculé&nbsp;?</span><span class="en">How is the number of evaluations calculated?</span></summary>
-        <p class="fr">C'est une estimation basée sur une utilisation moyenne. Chaque analyse a un coût réel en IA, qui varie selon la longueur de l'annonce, le nombre de comparables consultés et vos questions de suivi&nbsp;; le nombre réel peut donc varier. Une évaluation comprend une annonce et jusqu'à 5 questions de suivi. Les comptes présentant un usage abusif peuvent être suspendus.</p>
-        <p class="en">It's an estimate based on average use. Every analysis has a real AI cost that varies with listing length, the number of comparables reviewed and your follow-up questions, so the actual number may vary. One evaluation covers one listing and up to 5 follow-up questions. Accounts showing abusive usage may be suspended.</p>
-      </details>
-      <details>
-        <summary><span class="fr">Mon forfait se renouvelle-t-il automatiquement&nbsp;?</span><span class="en">Does my pack renew automatically?</span></summary>
-        <p class="fr">Non. Votre forfait prend fin à la fin de sa période de validité et aucun autre montant n'est prélevé, à moins que vous n'achetiez un nouveau forfait. Vous n'avez rien à annuler.</p>
-        <p class="en">No. Your pack ends at the end of its validity period and you are not charged again unless you buy a new pack. There is nothing to cancel.</p>
-      </details>
-      <details>
-        <summary><span class="fr">Que se passe-t-il si mon solde est épuisé avant les 90 jours&nbsp;?</span><span class="en">What if I use up my evaluations before the 90 days?</span></summary>
-        <p class="fr">Vous pouvez racheter un forfait en tout temps.</p>
-        <p class="en">You can buy another pack at any time.</p>
-      </details>
-      <details>
-        <summary><span class="fr">Les prix peuvent-ils changer&nbsp;?</span><span class="en">Can prices change?</span></summary>
-        <p class="fr">Oui, nos prix peuvent évoluer. Un forfait déjà acheté garde toutefois ses conditions jusqu'à la fin de sa période de validité.</p>
-        <p class="en">Yes, our prices may change. A pack you have already bought keeps its terms until the end of its validity period.</p>
-      </details>
-      <details>
-        <summary><span class="fr">Pourquoi payer pour Oscar plutôt que de magasiner moi-même&nbsp;?</span><span class="en">Why pay for Oscar instead of shopping around myself?</span></summary>
-        <p class="fr">Comparer des dizaines d'annonces, contacter des vendeurs et se déplacer pour visiter des véhicules qui s'avèrent surévalués prend des heures, voire des jours. Oscar fait ce travail de recherche en quelques secondes, avec des sources fiables (données de marché et Canadian Black Book) plutôt que votre seule intuition. Le but&nbsp;: éviter une mauvaise décision d'achat, ce qui, sur un véhicule à plusieurs milliers de dollars, vaut largement le prix d'un forfait.</p>
-        <p class="en">Comparing dozens of listings, contacting sellers, and driving out to see vehicles that turn out to be overpriced takes hours, even days. Oscar does that research in seconds, using reliable sources (market data and Canadian Black Book) rather than your gut feeling alone. The goal: avoid a bad purchase decision, which on a vehicle worth several thousand dollars is well worth the price of a pack.</p>
-      </details>
-      <details>
-        <summary><span class="fr">Les sites d'annonces affichent déjà une cote de prix. Pourquoi payer pour Oscar&nbsp;?</span><span class="en">Listing sites already show a price rating. Why pay for Oscar?</span></summary>
-        <p class="fr">Ces cotes ne couvrent que les annonces du site, et elles s'arrêtent au prix. Oscar évalue aussi les annonces de particuliers sur Facebook Marketplace et Kijiji, signale ce qui cloche, vous donne des questions à poser au vendeur et vous dit comment négocier.</p>
-        <p class="en">Those ratings only cover each site's own listings, and they stop at the price. Oscar also evaluates private listings on Facebook Marketplace and Kijiji, flags what looks off, gives you questions for the seller and tells you how to negotiate.</p>
-      </details>
-      <details>
-        <summary><span class="fr">Pourquoi ne pas simplement demander à un robot conversationnel&nbsp;?</span><span class="en">Why not just ask a general AI chatbot?</span></summary>
-        <p class="fr">Un robot conversationnel généraliste vous donne une opinion générale. Oscar compare l'annonce à des véhicules canadiens similaires et aux valeurs Canadian Black Book, et suit toujours la même méthode pour que vous puissiez comparer une annonce à une autre.</p>
-        <p class="en">A general chatbot gives you a general opinion. Oscar compares the listing with similar Canadian vehicles and Canadian Black Book valuations, and always follows the same method so you can compare one listing with another.</p>
-      </details>
-      <h3 class="faq-cat"><span class="fr">Le guide de négociation</span><span class="en">The negotiation guide</span></h3>
-      <details>
-        <summary><span class="fr">Oscar peut-il m'aider à négocier&nbsp;?</span><span class="en">Can Oscar help me negotiate?</span></summary>
-        <p class="fr">Oui, avec le Forfait Standard ou le Forfait Intensif. Quand le prix mérite d'être négocié, Oscar génère un guide de négociation personnalisé avec des arguments et des chiffres à l'appui.</p>
-        <p class="en">Yes, with the Standard Pack or the Power Pack. When the price is worth negotiating, Oscar generates a personalized negotiation guide with arguments and figures to back them up.</p>
-      </details>
-      <h3 class="faq-cat"><span class="fr">Données et confidentialité</span><span class="en">Data and privacy</span></h3>
-      <details>
-        <summary><span class="fr">Est-ce qu'Oscar partage mes données avec des tiers&nbsp;?</span><span class="en">Does Oscar share my data with third parties?</span></summary>
-        <p class="fr">Nous ne vendons pas vos renseignements et ne les utilisons pas à des fins publicitaires. Pour faire fonctionner Oscar, certains fournisseurs les traitent pour nous (hébergement, intelligence artificielle, paiement), dont certains aux États-Unis. Tous les détails figurent dans notre <a class="fr" href="https://askoscardeals.com/politique-confidentialite">Politique de confidentialité</a>.</p>
-        <p class="en">We do not sell your information or use it for advertising. To run Oscar, some providers process it on our behalf (hosting, artificial intelligence, payment), including some in the United States. Full details are in our <a class="en" href="https://askoscardeals.com/privacy-policy">Privacy Policy</a>.</p>
-      </details>
-      <details>
-        <summary><span class="fr">Dois-je créer un compte pour utiliser Oscar&nbsp;?</span><span class="en">Do I need to create an account to use Oscar?</span></summary>
-        <p class="fr">La démo ne demande aucune inscription. Pour utiliser un forfait, une inscription par courriel est requise.</p>
-        <p class="en">The demo requires no sign-up. To use a pack, email registration is required.</p>
-      </details>
-      <details>
-        <summary><span class="fr">Comment puis-je poser une question qui n'est pas couverte ici&nbsp;?</span><span class="en">How can I ask a question that isn't covered here?</span></summary>
-        <p class="fr">Écrivez-nous à info@askoscardeals.com.</p>
-        <p class="en">Write to us at info@askoscardeals.com.</p>
-      </details>
-      <h3 class="faq-cat"><span class="fr">Limites</span><span class="en">Limits</span></h3>
-      <details>
-        <summary><span class="fr">Est-ce qu'Oscar donne des conseils financiers ou légaux&nbsp;?</span><span class="en">Does Oscar give financial or legal advice?</span></summary>
-        <p class="fr">Non. Oscar fournit une analyse de prix basée sur des données de marché à titre informatif seulement. Il ne remplace pas les conseils d'un professionnel pour toute décision financière importante.</p>
-        <p class="en">No. Oscar provides a price analysis based on market data, for informational purposes only. It does not replace the advice of a professional for any major financial decision.</p>
-      </details>
-      <details>
-        <summary><span class="fr">Est-ce qu'Oscar peut se tromper&nbsp;?</span><span class="en">Can Oscar be wrong?</span></summary>
-        <p class="fr">Comme tout outil basé sur des données de marché, le verdict d'Oscar peut varier si l'annonce contient des informations incomplètes ou inexactes. Vérifiez toujours les détails directement avec le vendeur.</p>
-        <p class="en">Like any tool based on market data, Oscar's verdict can vary if the listing contains incomplete or inaccurate information. Always verify the details directly with the seller.</p>
+      <details class="faq-group">
+        <summary class="faq-cat"><span class="fr">Limites</span><span class="en">Limits</span></summary>
+        <details>
+          <summary><span class="fr">Est-ce qu'Oscar donne des conseils financiers ou légaux&nbsp;?</span><span class="en">Does Oscar give financial or legal advice?</span></summary>
+          <p class="fr">Non. Oscar fournit une analyse de prix basée sur des données de marché à titre informatif seulement. Il ne remplace pas les conseils d'un professionnel pour toute décision financière importante.</p>
+          <p class="en">No. Oscar provides a price analysis based on market data, for informational purposes only. It does not replace the advice of a professional for any major financial decision.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Est-ce qu'Oscar peut se tromper&nbsp;?</span><span class="en">Can Oscar be wrong?</span></summary>
+          <p class="fr">Comme tout outil basé sur des données de marché, le verdict d'Oscar peut varier si l'annonce contient des informations incomplètes ou inexactes. Vérifiez toujours les détails directement avec le vendeur.</p>
+          <p class="en">Like any tool based on market data, Oscar's verdict can vary if the listing contains incomplete or inaccurate information. Always verify the details directly with the seller.</p>
+        </details>
       </details>
     </div>
   </div>
