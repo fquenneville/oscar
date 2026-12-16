@@ -255,6 +255,41 @@ footer{background:#13131f;color:rgba(245,245,240,.55);font-size:13px;padding:40p
 
 .tm{margin-top:14px;font-size:12px;color:rgba(245,245,240,.42);max-width:540px}
 .foot-tm{margin-top:18px;font-size:12px;color:rgba(245,245,240,.4)}
+
+/* demo: Oscar app conversation */
+.demo-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px;margin-top:56px;align-items:start}
+.app{background:#17171c;border:1px solid var(--line-dark);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.app-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line-dark);background:#1f1f26}
+.app-dots{display:flex;gap:6px}.app-dots i{width:10px;height:10px;border-radius:50%;background:rgba(245,245,240,.18)}
+.app-url{font:400 12px var(--mono);color:rgba(245,245,240,.45)}
+.app-body{padding:26px 24px 10px;display:flex;flex-direction:column;gap:14px;font-size:15px;line-height:1.6;color:rgba(245,245,240,.88)}
+.msg.me{align-self:flex-end;max-width:85%;background:#1e9e4a;color:#fff;padding:10px 16px;border-radius:18px 18px 4px 18px;font-size:15px}
+.msg.oscar{max-width:100%}
+.msg.oscar p{margin:0 0 10px}
+.msg.oscar ul{margin:0 0 12px 20px;display:grid;gap:6px}
+.msg.oscar strong{color:var(--chalk)}
+.tool{font-size:12px;color:rgba(245,245,240,.45);display:flex;align-items:center;gap:8px}
+.tool::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(245,245,240,.35)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:-6px}
+.chips span{font-size:12px;border:1px solid var(--line-dark);border-radius:99px;padding:4px 10px;color:rgba(245,245,240,.7);background:rgba(245,245,240,.03)}
+.verdict-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.vtag{font:400 22px/1 var(--display);letter-spacing:.04em;background:var(--caution);color:var(--midnight);padding:6px 10px 3px;border-radius:7px}
+.quote{border-left:3px solid var(--volt);padding-left:12px;font-style:italic;color:rgba(245,245,240,.85)}
+.locked-msg{position:relative;padding-bottom:150px}
+.locked-msg .blur{filter:blur(5px);user-select:none;display:grid;gap:10px}
+.locked-msg .lock-cta{position:absolute;left:0;right:0;bottom:0;padding:80px 16px 18px;background:linear-gradient(transparent,#17171c 55%);text-align:center}
+.locked-msg .lock-cta p{font-size:14px;color:rgba(245,245,240,.8);margin-bottom:12px}
+.app-input{margin:8px 16px 16px;border:1px solid var(--line-dark);border-radius:14px;padding:12px 16px;font-size:14px;color:rgba(245,245,240,.35)}
+.demo-notes{position:sticky;top:96px}
+.demo-notes h3{font:700 20px var(--head);margin-bottom:18px;color:var(--chalk)}
+.demo-notes ol{list-style:none;counter-reset:n;display:grid;gap:18px;margin-bottom:28px}
+.demo-notes li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;column-gap:12px;row-gap:2px}
+.demo-notes li::before{content:counter(n);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--volt);color:var(--midnight);font:700 14px/30px var(--head);text-align:center}
+.demo-notes li strong{color:var(--chalk);font:700 16px var(--head)}
+.demo-notes li span{font-size:14px;color:rgba(245,245,240,.65)}
+@media (max-width:980px){.demo-grid{grid-template-columns:1fr}.demo-notes{position:static}}
+@media (max-width:620px){.app-body{padding:20px 14px 8px}.msg.me{max-width:92%}}
+
 /* motion */
 @keyframes rise{from{opacity:0;transform:translateY(30px) rotate(1.4deg)}to{opacity:1;transform:translateY(0) rotate(1.4deg)}}
 @keyframes stamp{from{opacity:0;transform:rotate(-9deg) scale(2.2)}to{opacity:1;transform:rotate(-9deg) scale(1)}}
@@ -410,8 +445,8 @@ footer{background:#13131f;color:rgba(245,245,240,.55);font-size:13px;padding:40p
         <div class="price"><span class="fr">0&nbsp;$</span><span class="en">$0</span></div>
         <div class="per"><span class="en">No sign-up</span><span class="fr">Sans inscription</span></div>
         <ul>
-          <li><span class="en">A complete sample report</span><span class="fr">Un rapport complet en exemple</span></li>
-          <li><span class="en">Verdict, red flags and seller questions</span><span class="fr">Verdict, drapeaux rouges et questions au vendeur</span></li>
+          <li><span class="en">A real conversation as an example</span><span class="fr">Une vraie conversation en exemple</span></li>
+          <li><span class="en">Verdict and Black Book comparables</span><span class="fr">Verdict et comparables Black Book</span></li>
           <li><span class="en">Preview of the negotiation guide</span><span class="fr">Aperçu du guide de négociation</span></li>
         </ul>
         <a class="btn btn-ghost" href="#demo"><span class="en">See the sample report</span><span class="fr">Voir l'exemple</span></a>
@@ -523,60 +558,99 @@ footer{background:#13131f;color:rgba(245,245,240,.55);font-size:13px;padding:40p
     <div class="eyebrow"><span class="en">Sample report · free</span><span class="fr">Exemple de rapport · gratuit</span></div>
     <h2 class="en">See exactly what Oscar hands you.</h2>
     <h2 class="fr">Voyez exactement ce qu'Oscar vous remet.</h2>
-    <p class="sub en">This is a complete Oscar report on a fictitious listing. No sign-up, no credit card.</p>
-    <p class="sub fr">Voici un rapport Oscar complet sur une annonce fictive. Sans inscription, sans carte de crédit.</p>
+    <p class="sub en">A real conversation with Oscar: a buyer checks a Tesla Model Y sold by a private seller. No sign-up, no credit card.</p>
+    <p class="sub fr">Une vraie conversation avec Oscar&nbsp;: un acheteur vérifie un Tesla Model&nbsp;Y vendu par un particulier. Sans inscription, sans carte de crédit.</p>
 
-    <div class="report">
-      <div class="panel full reveal">
-        <h4><span><span class="en">Verdict</span><span class="fr">Verdict</span></span><span>2019 Toyota RAV4 LE AWD · <span class="fr">98&nbsp;400 km</span><span class="en">98,400 km</span> · Facebook Marketplace</span></h4>
-        <div class="verdict-big">
-          <div class="vbadge"><span class="en">MEH</span><span class="fr">BOF</span></div>
-          <p class="en">Slightly above market. The asking price sits about 4% above the top of the range for comparable vehicles in Quebec. There is room to negotiate, but check the red flags first.</p>
-          <p class="fr">Légèrement au-dessus du marché. Le prix demandé dépasse d'environ 4&nbsp;% le haut de la fourchette pour des véhicules comparables au Québec. Il y a de la place pour négocier, mais vérifiez d'abord les drapeaux rouges.</p>
+    <div class="demo-grid">
+      <div class="app reveal" aria-label="Oscar conversation">
+        <div class="app-bar"><span class="app-dots"><i></i><i></i><i></i></span><span class="app-url">app.askoscardeals.com</span></div>
+        <div class="app-body">
+
+          <div class="msg me"><span class="en">I'm looking to buy a vehicle, here's the VIN: 7SAYGAEE2RF0•••••</span><span class="fr">Je regarde pour acheter un véhicule, voici le NIV&nbsp;: 7SAYGAEE2RF0•••••</span></div>
+          <div class="tool"><span class="en">Searched retail listings</span><span class="fr">Recherche d'annonces</span></div>
+          <div class="msg oscar">
+            <p class="en">Your VIN starts with 7SA, a Tesla code. It's most likely a 2024 Model Y (the 10th character, "R", means 2024). I couldn't confirm it yet, because the market search needs a postal code.</p>
+            <p class="fr">Ton NIV commence par 7SA, un code Tesla. Il correspond probablement à un Model&nbsp;Y 2024 (le 10<sup>e</sup> caractère, «&nbsp;R&nbsp;», indique 2024). Je n'ai pas pu le confirmer, parce que la recherche de marché demande un code postal.</p>
+            <p class="en">Send me your postal code, the asking price and the mileage. Tell me too if it's a private seller or a dealer, and the trim if you know it. With that, I'll give you the verdict.</p>
+            <p class="fr">Envoie-moi ton code postal, le prix demandé et le kilométrage. Dis-moi aussi si c'est un particulier ou un concessionnaire, et la version si tu la connais. Avec ça, je te donne le verdict.</p>
+          </div>
+
+          <div class="msg me"><span class="en">48,700 km and $52,000, it's an AWD Long Range from a private seller</span><span class="fr">48&nbsp;700 km et 52&nbsp;000&nbsp;$, c'est un modèle AWD Long Range d'un particulier</span></div>
+          <div class="tool"><span class="en">Searched retail listings</span><span class="fr">Recherche d'annonces</span></div>
+          <div class="tool"><span class="en">Read autohebdo.net, occasionelectriques.ca and 4 more</span><span class="fr">Consulté autohebdo.net, occasionelectriques.ca et 4 autres</span></div>
+          <div class="chips"><span>autohebdo.net</span><span>occasionelectriques.ca</span><span>otogo.ca</span><span>autoaubaine.com</span><span>hgregoire.com</span><span>automobileendirect.com</span></div>
+          <div class="msg oscar">
+            <p class="verdict-line"><span class="vtag"><span class="en">MEH</span><span class="fr">BOF</span></span><strong class="en">Meh. It's a bit above the market.</strong><strong class="fr">Bof. C'est un peu au-dessus du marché.</strong></p>
+            <p class="en">I didn't have your postal code, so I used one from central Québec City (G1R) as a starting point. Tell me if you're elsewhere.</p>
+            <p class="fr">Je n'avais pas ton code postal, alors j'ai utilisé un code du centre de Québec (G1R) comme point de départ. Dis-moi si tu es ailleurs.</p>
+            <p class="en"><strong>2024 Long Range AWD comparables</strong> (Black Book, 300 km radius, dealers only):</p>
+            <p class="fr"><strong>Comparables Long Range AWD 2024</strong> (Black Book, rayon de 300 km, concessionnaires seulement)&nbsp;:</p>
+            <ul>
+              <li class="en">Dealer, Québec City: 59,473 km, $51,289. The price dropped from $53,089 to $51,289 since November 22.</li>
+              <li class="fr">Concessionnaire, Québec&nbsp;: 59&nbsp;473 km, 51&nbsp;289&nbsp;$. Le prix est passé de 53&nbsp;089&nbsp;$ à 51&nbsp;289&nbsp;$ depuis le 22 novembre.</li>
+              <li class="en">Dealer, Saint-Hubert: 52,206 km, $51,980. Listed on December 13.</li>
+              <li class="fr">Concessionnaire, Saint-Hubert&nbsp;: 52&nbsp;206 km, 51&nbsp;980&nbsp;$. Annonce du 13 décembre.</li>
+              <li class="en">Dealer, Sherbrooke: 74,500 km, $49,888. Online for 75 days, no price drop.</li>
+              <li class="fr">Concessionnaire, Sherbrooke&nbsp;: 74&nbsp;500 km, 49&nbsp;888&nbsp;$. En ligne depuis 75 jours, sans baisse de prix.</li>
+            </ul>
+            <p class="en"><strong>Where your price stands:</strong></p>
+            <p class="fr"><strong>Où se situe ton prix&nbsp;:</strong></p>
+            <ul>
+              <li class="en">Your $52,000 with 48,700 km is at the same level as the dealers, who ask $51,289 to $51,980 with 5,000 to 10,000 km more.</li>
+              <li class="fr">Ton 52&nbsp;000&nbsp;$ avec 48&nbsp;700 km est au même niveau que les concessionnaires, qui affichent 51&nbsp;289&nbsp;$ à 51&nbsp;980&nbsp;$ avec 5&nbsp;000 à 10&nbsp;000 km de plus.</li>
+              <li class="en">Your lower mileage may justify $1,000 to $1,500 more. But it's a private seller: no dealer fees, no warranty and no inspection, so the price should be lower.</li>
+              <li class="fr">Ton kilométrage plus bas justifie peut-être 1&nbsp;000 à 1&nbsp;500&nbsp;$ de plus. Mais c'est un particulier&nbsp;: pas de frais de concessionnaire, aucune garantie ni inspection, donc le prix devrait être plus bas.</li>
+            </ul>
+          </div>
+
+          <div class="msg me"><span class="en">Yes, negotiation guide</span><span class="fr">Oui, guide de négociation</span></div>
+          <div class="msg oscar locked-msg">
+            <p class="en">Here's your guide. The idea is to negotiate with facts, not emotion.</p>
+            <p class="fr">Voici ton guide. L'idée est de négocier avec des faits, pas avec de l'émotion.</p>
+            <p class="en"><strong>Your numbers</strong></p>
+            <p class="fr"><strong>Tes chiffres</strong></p>
+            <ul>
+              <li class="en">First offer: $47,500.</li><li class="fr">Première offre&nbsp;: 47&nbsp;500&nbsp;$.</li>
+              <li class="en">Target: $48,500 to $49,500.</li><li class="fr">Cible&nbsp;: 48&nbsp;500&nbsp;$ à 49&nbsp;500&nbsp;$.</li>
+              <li class="en">Limit: $50,000, and only if the CARFAX is clean and the inspection is good.</li><li class="fr">Limite&nbsp;: 50&nbsp;000&nbsp;$, et seulement si le CARFAX est propre et que l'inspection est bonne.</li>
+            </ul>
+            <p class="en"><strong>What to say</strong></p>
+            <p class="fr"><strong>Les phrases à utiliser</strong></p>
+            <p class="quote en">"I'm interested in your car. I've looked at 2024 Long Range AWDs in Quebec. Dealers list them at $51,000 with a warranty, and their prices are dropping. I can offer you $47,500, cash, and pick it up this week."</p>
+            <p class="quote fr">«&nbsp;Ton char m'intéresse. J'ai regardé les Long Range AWD 2024 au Québec. Les concessionnaires en affichent à 51&nbsp;000&nbsp;$ avec une garantie, et leurs prix baissent. Je peux t'offrir 47&nbsp;500&nbsp;$, comptant, et je viens le chercher cette semaine.&nbsp;»</p>
+            <div class="blur" aria-hidden="true">
+              <p class="en">If the seller won't come down: "I understand your mileage is lower. But a dealer offers a warranty and inspections. With a private seller, I take all the risk."</p>
+              <p class="fr">Si le vendeur refuse de baisser&nbsp;: «&nbsp;Je comprends que ton kilométrage est plus bas. Mais un concessionnaire offre une garantie et des vérifications. Avec un particulier, je prends tout le risque.&nbsp;»</p>
+              <p class="en">Using the warranty: "Tesla's basic warranty ends soon, at 80,000 km or 4 years. I have to plan for that risk in my offer."</p>
+              <p class="fr">Pour utiliser les défauts à ton avantage&nbsp;: «&nbsp;La garantie de base de Tesla se termine bientôt, à 80&nbsp;000 km ou 4 ans. Je dois prévoir ce risque dans mon offre.&nbsp;»</p>
+              <p class="en">Before you agree on a price: ask for a CARFAX and the full VIN, a screenshot of the battery health, and check that there is no debt on the vehicle.</p>
+              <p class="fr">Avant de t'entendre sur un prix&nbsp;: demande un rapport CARFAX et le NIV complet, une capture de l'état de santé de la batterie, et vérifie qu'il n'y a pas de dette sur le véhicule.</p>
+            </div>
+            <div class="lock-cta">
+              <p class="en">The full negotiation guide comes with every pack.</p>
+              <p class="fr">Le guide de négociation complet est inclus dans chaque forfait.</p>
+              <a class="btn btn-volt btn-sm" href="#pricing"><span class="en">See the packs</span><span class="fr">Voir les forfaits</span></a>
+            </div>
+          </div>
+
         </div>
-        <div class="nums">
-          <div class="num"><span class="en">Asking price</span><span class="fr">Prix demandé</span><b><span class="fr">27&nbsp;000&nbsp;$</span><span class="en">$27,000</span></b></div>
-          <div class="num"><span class="en">Market range</span><span class="fr">Fourchette du marché</span><b><span class="fr">24&nbsp;600 – 25&nbsp;900&nbsp;$</span><span class="en">$24,600 – $25,900</span></b></div>
-          <div class="num"><span class="en">Comparables found</span><span class="fr">Comparables trouvés</span><b>31</b></div>
-        </div>
+        <div class="app-input"><span class="en">Type your message…</span><span class="fr">Écrivez votre message…</span></div>
       </div>
 
-      <div class="panel reveal">
-        <h4><span class="en">Red flags</span><span class="fr">Drapeaux rouges</span></h4>
-        <ul class="flags">
-          <li><i class="dot r"></i><span class="en">The mileage in the title (98,400 km) doesn't match the description (89,400 km). Ask for a photo of the odometer.</span><span class="fr">Le kilométrage diffère entre le titre (98&nbsp;400 km) et la description (89&nbsp;400 km). Demandez une photo du compteur.</span></li>
-          <li><i class="dot r"></i><span class="en">No service history mentioned for a vehicle with almost 100,000 km.</span><span class="fr">Aucun historique d'entretien mentionné pour un véhicule de près de 100&nbsp;000 km.</span></li>
-          <li><i class="dot o"></i><span class="en">"Recent tires" with no date or brand. Ask for the invoice.</span><span class="fr">«&nbsp;Pneus récents&nbsp;» sans date ni marque. Demandez la facture.</span></li>
-        </ul>
-      </div>
-
-      <div class="panel reveal">
-        <h4><span class="en">Questions for the seller</span><span class="fr">Questions à poser au vendeur</span></h4>
-        <ol class="qs">
-          <li><span class="en">How long has the vehicle been registered in your name?</span><span class="fr">Depuis combien de temps le véhicule est-il immatriculé à votre nom&nbsp;?</span></li>
-          <li><span class="en">Can I see the maintenance invoices?</span><span class="fr">Puis-je voir les factures d'entretien&nbsp;?</span></li>
-          <li><span class="en">Is there any money still owed on the vehicle?</span><span class="fr">Reste-t-il de l'argent à payer sur le véhicule&nbsp;?</span></li>
-          <li><span class="en">Would you agree to a pre-purchase inspection at a garage of my choice?</span><span class="fr">Accepteriez-vous une inspection avant achat dans un garage de mon choix&nbsp;?</span></li>
+      <aside class="demo-notes">
+        <h3 class="en">In every report</h3>
+        <h3 class="fr">Dans chaque rapport</h3>
+        <ol>
+          <li><strong class="en">A verdict in one word</strong><strong class="fr">Un verdict en un mot</strong><span class="en">Great deal, Fair, Meh or Overpriced, right at the top.</span><span class="fr">Aubaine, Correct, Bof ou Trop cher, dès la première ligne.</span></li>
+          <li><strong class="en">Real comparables</strong><strong class="fr">De vrais comparables</strong><span class="en">Canadian Black Book data and live listings, with their price history.</span><span class="fr">Les données Canadian Black Book et des annonces en ligne, avec l'historique de leurs prix.</span></li>
+          <li><strong class="en">Your price in context</strong><strong class="fr">Votre prix en contexte</strong><span class="en">Mileage, warranty, private seller or dealer: what each one is worth.</span><span class="fr">Kilométrage, garantie, particulier ou concessionnaire&nbsp;: ce que chacun vaut.</span></li>
+          <li><strong class="en">A negotiation guide</strong><strong class="fr">Un guide de négociation</strong><span class="en">First offer, target, limit, and the exact words to use.</span><span class="fr">Première offre, cible, limite et les phrases à utiliser.</span></li>
+          <li><strong class="en">Your follow-up questions</strong><strong class="fr">Vos questions de suivi</strong><span class="en">Maintenance, fuel or charging costs, insurance: keep the conversation going.</span><span class="fr">Entretien, consommation, assurance&nbsp;: continuez la conversation.</span></li>
         </ol>
-      </div>
-
-      <div class="panel full locked reveal">
-        <h4><span class="en">Negotiation guide</span><span class="fr">Guide de négociation</span><span class="en">Included in packs</span><span class="fr">Inclus dans les forfaits</span></h4>
-        <p class="first-line en"><b>Your target:</b> around $25,200, the middle of the market range.</p>
-        <p class="first-line fr"><b>Votre cible&nbsp;:</b> environ 25&nbsp;200&nbsp;$, le milieu de la fourchette du marché.</p>
-        <div class="blur" aria-hidden="true">
-          <p>Opening offer and how to justify it with the comparables found in the region this week.</p>
-          <p>What to say if the seller refuses, and the exact walk-away point for this vehicle.</p>
-          <p>Reliability notes for this model year and which repairs to price into your offer.</p>
-        </div>
-        <div class="lock-cta">
-          <p class="en">The full negotiation guide and reliability analysis come with every pack.</p>
-          <p class="fr">Le guide de négociation complet et l'analyse de fiabilité sont inclus dans chaque forfait.</p>
-          <a class="btn btn-volt btn-sm" href="#pricing"><span class="en">See the packs</span><span class="fr">Voir les forfaits</span></a>
-        </div>
-      </div>
+        <a class="btn btn-volt" href="#pricing"><span class="en">See the packs</span><span class="fr">Voir les forfaits</span></a>
+      </aside>
     </div>
-    <p class="fict-note"><span class="en">For illustration only. Real reports depend on the listing and current market data.</span><span class="fr">À titre d'exemple seulement. Les vrais rapports dépendent de l'annonce et des données du marché.</span></p>
+    <p class="fict-note"><span class="en">Excerpt from a real conversation with Oscar, December 2026. Business names and part of the VIN are hidden. For illustration only: prices change every day.</span><span class="fr">Extrait d'une vraie conversation avec Oscar, décembre 2026. Les noms des commerces et une partie du NIV sont masqués. À titre d'exemple seulement&nbsp;: les prix changent chaque jour.</span></p>
   </div>
 </section>
 
@@ -701,13 +775,13 @@ footer{background:#13131f;color:rgba(245,245,240,.55);font-size:13px;padding:40p
         <summary class="faq-cat"><span class="fr">Tarifs et forfaits</span><span class="en">Pricing and plans</span></summary>
         <details>
           <summary><span class="fr">Puis-je essayer Oscar gratuitement&nbsp;?</span><span class="en">Can I try Oscar for free?</span></summary>
-          <p class="fr">Oui, avec la démo&nbsp;: un rapport Oscar complet sur une annonce fictive, sans inscription ni carte de crédit. Pour évaluer vos propres annonces, choisissez un forfait.</p>
-          <p class="en">Yes, with the demo: a complete Oscar report on a fictitious listing, with no sign-up and no credit card. To evaluate your own listings, choose a pack.</p>
+          <p class="fr">Oui, avec la démo&nbsp;: une vraie conversation avec Oscar en exemple, sans inscription ni carte de crédit. Pour évaluer vos propres annonces, choisissez un forfait.</p>
+          <p class="en">Yes, with the demo: a real conversation with Oscar as an example, with no sign-up and no credit card. To evaluate your own listings, choose a pack.</p>
         </details>
         <details>
           <summary><span class="fr">Quelle est la différence entre les forfaits&nbsp;?</span><span class="en">What's the difference between the plans?</span></summary>
-          <p class="fr"><strong>Démo (0&nbsp;$)</strong>&nbsp;: un rapport complet en exemple, sans inscription.<br><strong>Forfait Standard (29&nbsp;$, valide 90 jours)</strong>&nbsp;: 20 évaluations*, évaluations Canadian Black Book, verdict chiffré, détection des drapeaux rouges, questions au vendeur, guide de négociation personnalisé et analyse de fiabilité.<br><strong>Forfait Intensif (59&nbsp;$, valide 90 jours)</strong>&nbsp;: tout le contenu du Standard, avec 50 évaluations*.</p>
-          <p class="en"><strong>Demo ($0)</strong>: a complete sample report, no sign-up.<br><strong>Standard Pack ($29, valid 90 days)</strong>: 20 evaluations*, Canadian Black Book valuations, price verdict with the numbers, red flag detection, seller questions, personalized negotiation guide and reliability analysis.<br><strong>Power Pack ($59, valid 90 days)</strong>: everything in Standard, with 50 evaluations*.</p>
+          <p class="fr"><strong>Démo (0&nbsp;$)</strong>&nbsp;: une vraie conversation en exemple, sans inscription.<br><strong>Forfait Standard (29&nbsp;$, valide 90 jours)</strong>&nbsp;: 20 évaluations*, évaluations Canadian Black Book, verdict chiffré, détection des drapeaux rouges, questions au vendeur, guide de négociation personnalisé et analyse de fiabilité.<br><strong>Forfait Intensif (59&nbsp;$, valide 90 jours)</strong>&nbsp;: tout le contenu du Standard, avec 50 évaluations*.</p>
+          <p class="en"><strong>Demo ($0)</strong>: a real conversation as an example, no sign-up.<br><strong>Standard Pack ($29, valid 90 days)</strong>: 20 evaluations*, Canadian Black Book valuations, price verdict with the numbers, red flag detection, seller questions, personalized negotiation guide and reliability analysis.<br><strong>Power Pack ($59, valid 90 days)</strong>: everything in Standard, with 50 evaluations*.</p>
         </details>
         <details>
           <summary><span class="fr">Comment le nombre d'évaluations est-il calculé&nbsp;?</span><span class="en">How is the number of evaluations calculated?</span></summary>
